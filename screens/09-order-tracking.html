@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REFIX - Order Tracking</title>
+    <link rel="stylesheet" href="../design/style-guide.css">
+    <style>
+        .tracking-container {
+            background: var(--light-gray);
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+
+        .tracking-header {
+            background: var(--white);
+            padding: var(--space-6);
+            display: flex;
+            align-items: center;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .back-btn {
+            background: var(--light-gray);
+            border: none;
+            border-radius: var(--radius-full);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin-right: var(--space-4);
+        }
+
+        .back-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--dark-gray);
+        }
+
+        .header-info {
+            flex: 1;
+        }
+
+        .header-title {
+            font-size: var(--text-lg);
+            font-weight: var(--font-weight-semibold);
+            color: var(--dark-gray);
+            margin-bottom: var(--space-1);
+        }
+
+        .header-subtitle {
+            font-size: var(--text-sm);
+            color: var(--medium-gray);
+        }
+
+        .status-card {
+            background: var(--gradient-primary);
+            margin: var(--space-6);
+            border-radius: var(--radius-2xl);
+            padding: var(--space-6);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .status-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--space-4);
+            backdrop-filter: blur(10px);
+        }
+
+        .status-icon svg {
+            width: 40px;
+            height: 40px;
+            fill: var(--white);
+        }
+
+        .status-title {
+            font-size: var(--text-xl);
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--space-2);
+        }
+
+        .status-description {
+            font-size: var(--text-base);
+            opacity: 0.9;
+            line-height: 1.4;
+        }
+
+        .timeline-container {
+            padding: var(--space-6);
+        }
+
+        .timeline-title {
+            font-size: var(--text-xl);
+            font-weight: var(--font-weight-semibold);
+            color: var(--dark-gray);
+            margin-bottom: var(--space-6);
+        }
+
+        .timeline {
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #e9ecef;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: var(--space-16);
+            margin-bottom: var(--space-8);
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 12px;
+            top: 4px;
+            width: 16px;
+            height: 16px;
+            border-radius: var(--radius-full);
+            border: 3px solid var(--white);
+            background: #e9ecef;
+            z-index: 1;
+        }
+
+        .timeline-item.completed .timeline-dot {
+            background: var(--success);
+        }
+
+        .timeline-item.active .timeline-dot {
+            background: var(--primary-blue);
+            animation: pulse 2s infinite;
+        }
+
+        .timeline-item.pending .timeline-dot {
+            background: #e9ecef;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(0, 72, 117, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(0, 72, 117, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(0, 72, 117, 0);
+            }
+        }
+
+        .timeline-content {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: var(--space-5);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: var(--space-3);
+        }
+
+        .timeline-step-title {
+            font-size: var(--text-base);
+            font-weight: var(--font-weight-semibold);
+            color: var(--dark-gray);
+        }
+
+        .timeline-time {
+            font-size: var(--text-sm);
+            color: var(--medium-gray);
+        }
+
+        .timeline-description {
+            font-size: var(--text-sm);
+            color: var(--medium-gray);
+            line-height: 1.4;
+            margin-bottom: var(--space-3);
+        }
+
+        .timeline-details {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+        }
+
+        .technician-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-full);
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: var(--text-sm);
+            font-weight: var(--font-weight-medium);
+        }
+
+        .technician-info {
+            flex: 1;
+        }
+
+        .technician-name {
+            font-size: var(--text-sm);
+            font-weight: var(--font-weight-medium);
+            color: var(--dark-gray);
+        }
+
+        .technician-role {
+            font-size: var(--text-xs);
+            color: var(--medium-gray);
+        }
+
+        .location-card {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: var(--space-6);
+            margin: var(--space-6);
+            box-shadow: var(--shadow-md);
+        }
+
+        .location-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-4);
+        }
+
+        .location-title {
+            font-size: var(--text-lg);
+            font-weight: var(--font-weight-semibold);
+            color: var(--dark-gray);
+        }
+
+        .live-indicator {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            color: var(--success);
+            font-size: var(--text-sm);
+            font-weight: var(--font-weight-medium);
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: var(--radius-full);
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0.3; }
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 200px;
+            background: var(--light-gray);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--space-4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map-placeholder::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, #f8f9fa 25%, transparent 25%), 
+                        linear-gradient(-45deg, #f8f9fa 25%, transparent 25%), 
+                        linear-gradient(45deg, transparent 75%, #f8f9fa 75%), 
+                        linear-gradient(-45deg, transparent 75%, #f8f9fa 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+            opacity: 0.5;
+        }
+
+        .map-icon {
+            width: 48px;
+            height: 48px;
+            fill: var(--medium-gray);
+            z-index: 1;
+        }
+
+        .driver-info {
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+            padding: var(--space-4);
+            background: var(--light-gray);
+            border-radius: var(--radius-lg);
+        }
+
+        .driver-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-full);
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: var(--text-lg);
+            font-weight: var(--font-weight-bold);
+        }
+
+        .driver-details {
+            flex: 1;
+        }
+
+        .driver-name {
+            font-size: var(--text-base);
+            font-weight: var(--font-weight-semibold);
+            color: var(--dark-gray);
+            margin-bottom: var(--space-1);
+        }
+
+        .driver-vehicle {
+            font-size: var(--text-sm);
+            color: var(--medium-gray);
+        }
+
+        .contact-btn {
+            background: var(--success);
+            border: none;
+            border-radius: var(--radius-full);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .contact-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--white);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: var(--space-4);
+            padding: var(--space-6);
+        }
+
+        .btn-outline {
+            background: var(--white);
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+            flex: 1;
+        }
+
+        .btn-outline:hover {
+            background: rgba(0, 72, 117, 0.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-container">
+        <div class="tracking-container">
+            <!-- Header -->
+            <div class="tracking-header">
+                <button class="back-btn" onclick="history.back()">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                    </svg>
+                </button>
+                <div class="header-info">
+                    <div class="header-title">Espresso Machine Repair</div>
+                    <div class="header-subtitle">#REQ-2024-001</div>
+                </div>
+            </div>
+
+            <!-- Current Status -->
+            <div class="status-card">
+                <div class="status-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/>
+                    </svg>
+                </div>
+                <div class="status-title">Repair in Progress</div>
+                <div class="status-description">Your espresso machine is currently being repaired by our technician. We'll notify you once it's ready.</div>
+            </div>
+
+            <!-- Live Location (if applicable) -->
+            <div class="location-card">
+                <div class="location-header">
+                    <div class="location-title">Live Tracking</div>
+                    <div class="live-indicator">
+                        <div class="live-dot"></div>
+                        Live
+                    </div>
+                </div>
+
+                <div class="map-placeholder">
+                    <svg class="map-icon" viewBox="0 0 24 24">
+                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                    </svg>
+                </div>
+
+                <div class="driver-info">
+                    <div class="driver-avatar">DM</div>
+                    <div class="driver-details">
+                        <div class="driver-name">David Miller</div>
+                        <div class="driver-vehicle">Blue Honda Civic • ABC-123</div>
+                    </div>
+                    <button class="contact-btn">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Timeline -->
+            <div class="timeline-container">
+                <h2 class="timeline-title">Service Timeline</h2>
+
+                <div class="timeline">
+                    <!-- Step 1: Completed -->
+                    <div class="timeline-item completed">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-header">
+                                <div class="timeline-step-title">Request Received</div>
+                                <div class="timeline-time">Mar 15, 10:30 AM</div>
+                            </div>
+                            <div class="timeline-description">
+                                Your maintenance request has been received and assigned to our team.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Completed -->
+                    <div class="timeline-item completed">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-header">
+                                <div class="timeline-step-title">Pickup Scheduled</div>
+                                <div class="timeline-time">Mar 15, 11:15 AM</div>
+                            </div>
+                            <div class="timeline-description">
+                                Pickup has been scheduled for today at 2:00 PM. Our driver will collect your equipment.
+                            </div>
+                            <div class="timeline-details">
+                                <div class="technician-avatar">DM</div>
+                                <div class="technician-info">
+                                    <div class="technician-name">David Miller</div>
+                                    <div class="technician-role">Pickup Driver</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Completed -->
+                    <div class="timeline-item completed">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-header">
+                                <div class="timeline-step-title">Equipment Collected</div>
+                                <div class="timeline-time">Mar 15, 2:15 PM</div>
+                            </div>
+                            <div class="timeline-description">
+                                Your espresso machine has been successfully collected and is on its way to our service center.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Active -->
+                    <div class="timeline-item active">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-header">
+                                <div class="timeline-step-title">Repair in Progress</div>
+                                <div class="timeline-time">Mar 15, 4:30 PM</div>
+                            </div>
+                            <div class="timeline-description">
+                                Our technician is currently diagnosing and repairing your espresso machine. We'll update you with any findings.
+                            </div>
+                            <div class="timeline-details">
+                                <div class="technician-avatar">JS</div>
+                                <div class="technician-info">
+                                    <div class="technician-name">John Smith</div>
+                                    <div class="technician-role">Senior Technician</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 5: Pending -->
+                    <div class="timeline-item pending">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-header">
+                                <div class="timeline-step-title">Awaiting Approval</div>
+                                <div class="timeline-time">Pending</div>
+                            </div>
+                            <div class="timeline-description">
+                                Once diagnosis is complete, we'll send you the repair cost for approval.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 6: Pending -->
+                    <div class="timeline-item pending">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-header">
+                                <div class="timeline-step-title">Repair Completion</div>
+                                <div class="timeline-time">Pending</div>
+                            </div>
+                            <div class="timeline-description">
+                                After approval, we'll complete the repair and prepare your equipment for return.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 7: Pending -->
+                    <div class="timeline-item pending">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-header">
+                                <div class="timeline-step-title">Ready for Delivery</div>
+                                <div class="timeline-time">Pending</div>
+                            </div>
+                            <div class="timeline-description">
+                                Your equipment will be ready for delivery back to your café.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 8: Pending -->
+                    <div class="timeline-item pending">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-header">
+                                <div class="timeline-step-title">Completed</div>
+                                <div class="timeline-time">Pending</div>
+                            </div>
+                            <div class="timeline-description">
+                                Service completed successfully. Your equipment has been delivered and is ready to use.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="btn btn-outline" onclick="window.location.href='11-chat.html'">
+                    Contact Support
+                </button>
+                <button class="btn btn-primary" onclick="window.location.href='08-requests.html'">
+                    View All Requests
+                </button>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <a href="06-home.html" class="nav-item">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                </svg>
+                Home
+            </a>
+            <a href="08-requests.html" class="nav-item active">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 2 2h16c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+                </svg>
+                Requests
+            </a>
+            <a href="07-new-request.html" class="nav-item">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                </svg>
+                New
+            </a>
+            <a href="11-chat.html" class="nav-item">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20 2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h4v3c0 .6.4 1 1 1 .2 0 .5-.1.7-.3L14.4 18H20c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
+                </svg>
+                Chat
+            </a>
+            <a href="12-profile.html" class="nav-item">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+                Profile
+            </a>
+        </div>
+    </div>
+</body>
+</html>

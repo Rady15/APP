@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REFIX - Login</title>
+    <link rel="stylesheet" href="../design/style-guide.css">
+    <style>
+        .login-container {
+            background: var(--gradient-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .login-header {
+            padding: var(--space-8) var(--space-6) var(--space-6);
+            text-align: center;
+            color: var(--white);
+        }
+
+        .logo-small {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--space-4);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo-small svg {
+            width: 30px;
+            height: 30px;
+            fill: var(--white);
+        }
+
+        .welcome-title {
+            font-size: var(--text-2xl);
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--space-2);
+        }
+
+        .welcome-subtitle {
+            font-size: var(--text-base);
+            opacity: 0.9;
+            font-weight: var(--font-weight-light);
+        }
+
+        .login-form-container {
+            flex: 1;
+            background: var(--white);
+            border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
+            padding: var(--space-8) var(--space-6);
+            margin-top: var(--space-4);
+        }
+
+        .form-title {
+            font-size: var(--text-xl);
+            font-weight: var(--font-weight-semibold);
+            margin-bottom: var(--space-6);
+            text-align: center;
+            color: var(--dark-gray);
+        }
+
+        .social-login {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-3);
+            margin-bottom: var(--space-6);
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-4);
+            border: 2px solid #e9ecef;
+            border-radius: var(--radius-lg);
+            background: var(--white);
+            color: var(--dark-gray);
+            text-decoration: none;
+            font-weight: var(--font-weight-medium);
+            transition: all 0.2s ease;
+        }
+
+        .social-btn:hover {
+            border-color: var(--primary-blue);
+            background: rgba(0, 72, 117, 0.05);
+        }
+
+        .social-btn svg {
+            width: 20px;
+            height: 20px;
+            margin-right: var(--space-3);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: var(--space-6) 0;
+            color: var(--medium-gray);
+            font-size: var(--text-sm);
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #e9ecef;
+        }
+
+        .divider span {
+            padding: 0 var(--space-4);
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-4);
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: var(--space-4);
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            fill: var(--medium-gray);
+        }
+
+        .form-input {
+            padding-left: var(--space-12);
+        }
+
+        .forgot-password {
+            text-align: right;
+            margin-top: var(--space-2);
+        }
+
+        .forgot-password a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-size: var(--text-sm);
+            font-weight: var(--font-weight-medium);
+        }
+
+        .login-btn {
+            margin-top: var(--space-4);
+        }
+
+        .signup-link {
+            text-align: center;
+            margin-top: var(--space-6);
+            color: var(--medium-gray);
+        }
+
+        .signup-link a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: var(--font-weight-medium);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: var(--space-4);
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--medium-gray);
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-container">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="logo-small">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/>
+                    </svg>
+                </div>
+                <h1 class="welcome-title">Welcome Back!</h1>
+                <p class="welcome-subtitle">Sign in to continue to REFIX</p>
+            </div>
+
+            <div class="login-form-container">
+                <h2 class="form-title">Sign In</h2>
+
+                <div class="social-login">
+                    <a href="#" class="social-btn">
+                        <svg viewBox="0 0 24 24">
+                            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                        </svg>
+                        Continue with Google
+                    </a>
+                    
+                    <a href="#" class="social-btn">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10c1.09 0 2.14-.18 3.12-.5-.55-.83-.87-1.82-.87-2.88 0-1.52.62-2.89 1.61-3.88-.36-.36-.58-.86-.58-1.41 0-1.1.9-2 2-2s2 .9 2 2-.9 2-2 2c-.55 0-1.05-.22-1.41-.58-.99.99-1.61 2.36-1.61 3.88 0 1.06.32 2.05.87 2.88.98-.32 2.03-.5 3.12-.5 5.52 0 10-4.48 10-10S17.52 2 12 2z"/>
+                        </svg>
+                        Continue with Apple
+                    </a>
+                </div>
+
+                <div class="divider">
+                    <span>or continue with email</span>
+                </div>
+
+                <form class="login-form" id="loginForm">
+                    <div class="input-group">
+                        <svg class="input-icon" viewBox="0 0 24 24">
+                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                        </svg>
+                        <input type="email" class="form-input" placeholder="Email or Phone" required>
+                    </div>
+
+                    <div class="input-group">
+                        <svg class="input-icon" viewBox="0 0 24 24">
+                            <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM12 17c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM15.1 8H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                        </svg>
+                        <input type="password" class="form-input" placeholder="Password" id="password" required>
+                        <button type="button" class="password-toggle" onclick="togglePassword()">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="forgot-password">
+                        <a href="04-forgot-password.html">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg login-btn">Sign In</button>
+                </form>
+
+                <div class="signup-link">
+                    Don't have an account? <a href="05-signup.html">Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Simulate login success
+            window.location.href = '06-home.html';
+        });
+    </script>
+</body>
+</html>

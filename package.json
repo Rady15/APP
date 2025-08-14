@@ -1,0 +1,77 @@
+{
+  "name": "refix-mobile-app",
+  "version": "1.0.0",
+  "description": "Complete mobile application prototype for café equipment maintenance service",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx http-server . -p 3000 -o",
+    "dev": "npx live-server --port=3000 --open=/index.html",
+    "build": "echo 'Static HTML prototype - no build required'",
+    "preview": "npx http-server . -p 8080 -o"
+  },
+  "keywords": [
+    "mobile-app",
+    "prototype",
+    "ui-ux",
+    "cafe-equipment",
+    "maintenance-service",
+    "responsive-design",
+    "html5",
+    "css3",
+    "javascript"
+  ],
+  "author": "REFIX Development Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/refix-app/mobile-prototype.git"
+  },
+  "homepage": "https://refix-app.github.io/mobile-prototype",
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "live-server": "^1.2.2"
+  },
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead",
+    "iOS >= 10",
+    "Android >= 6"
+  ],
+  "features": {
+    "screens": 14,
+    "authentication": true,
+    "payment": true,
+    "chat": true,
+    "notifications": true,
+    "tracking": true,
+    "responsive": true,
+    "animations": true,
+    "forms": true,
+    "navigation": true
+  },
+  "technologies": {
+    "frontend": [
+      "HTML5",
+      "CSS3",
+      "JavaScript ES6+",
+      "SVG",
+      "CSS Grid",
+      "Flexbox",
+      "CSS Custom Properties",
+      "CSS Animations"
+    ],
+    "design": [
+      "Mobile-first Design",
+      "Responsive Layout",
+      "Component Architecture",
+      "Design System",
+      "Accessibility",
+      "Modern UI/UX"
+    ]
+  }
+}

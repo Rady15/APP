@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REFIX - Cost Approval</title>
+    <link rel="stylesheet" href="../design/style-guide.css">
+    <style>
+        .approval-container {
+            background: var(--light-gray);
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+
+        .approval-header {
+            background: var(--white);
+            padding: var(--space-6);
+            display: flex;
+            align-items: center;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .back-btn {
+            background: var(--light-gray);
+            border: none;
+            border-radius: var(--radius-full);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin-right: var(--space-4);
+        }
+
+        .back-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--dark-gray);
+        }
+
+        .header-info {
+            flex: 1;
+        }
+
+        .header-title {
+            font-size: var(--text-lg);
+            font-weight: var(--font-weight-semibold);
+            color: var(--dark-gray);
+            margin-bottom: var(--space-1);
+        }
+
+        .header-subtitle {
+            font-size: var(--text-sm);
+            color: var(--medium-gray);
+        }
+
+        .status-alert {
+            background: rgba(220, 53, 69, 0.1);
+            border: 1px solid rgba(220, 53, 69, 0.2);
+            border-radius: var(--radius-lg);
+            padding: var(--space-4);
+            margin: var(--space-6);
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+        }
+
+        .alert-icon {
+            width: 24px;
+            height: 24px;
+            fill: var(--danger);
+            flex-shrink: 0;
+        }
+
+        .alert-content {
+            flex: 1;
+        }
+
+        .alert-title {
+            font-size: var(--text-base);
+            font-weight: var(--font-weight-semibold);
+            color: var(--danger);
+            margin-bottom: var(--space-1);
+        }
+
+        .alert-description {
+            font-size: var(--text-sm);
+            color: #721c24;
+            line-height: 1.4;
+        }
+
+        .diagnosis-card {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: var(--space-6);
+            margin: var(--space-6);
+            box-shadow: var(--shadow-md);
+        }
+
+        .card-title {
+            font-size: var(--text-xl);
+            font-weight: var(--font-weight-semibold);
+            color: var(--dark-gray);
+            margin-bottom: var(--space-4);
+        }
+
+        .equipment-info {
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+            margin-bottom: var(--space-6);
+            padding: var(--space-4);
+            background: var(--light-gray);
+            border-radius: var(--radius-lg);
+        }
+
+        .equipment-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .equipment-icon svg {
+            width: 30px;
+            height: 30px;
+            fill: var(--white);
+        }
+
+        .equipment-details {
+            flex: 1;
+        }
+
+        .equipment-name {
+            font-size: var(--text-lg);
+            font-weight: var(--font-weight-semibold);
+            color: var(--dark-gray);
+            margin-bottom: var(--space-1);
+        }
+
+        .equipment-model {
+            font-size: var(--text-sm);
+            color: var(--medium-gray);
+        }
+
+        .diagnosis-section {
+            margin-bottom: var(--space-6);
+        }
+
+        .section-title {
+            font-size: var(--text-base);
+            font-weight: var(--font-weight-semibold);
+            color: var(--dark-gray);
+            margin-bottom: var(--space-3);
+        }
+
+        .diagnosis-text {
+            font-size: var(--text-base);
+            color: var(--dark-gray);
+            line-height: 1.5;
+            margin-bottom: var(--space-4);
+        }
+
+        .issues-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .issue-item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-3);
+            margin-bottom: var(--space-3);
+            padding: var(--space-3);
+            background: rgba(220, 53, 69, 0.05);
+            border-radius: var(--radius-lg);
+        }
+
+        .issue-icon {
+            width: 20px;
+            height: 20px;
+            fill: var(--danger);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .issue-text {
+            font-size: var(--text-sm);
+            color: var(--dark-gray);
+            line-height: 1.4;
+        }
+
+        .technician-card {
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+            padding: var(--space-4);
+            background: var(--light-gray);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--space-6);
+        }
+
+        .technician-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: var(--radius-full);
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: var(--text-lg);
+            font-weight: var(--font-weight-bold);
+        }
+
+        .technician-info {
+            flex: 1;
+        }
+
+        .technician-name {
+            font-size: var(--text-base);
+            font-weight: var(--font-weight-semibold);
+            color: var(--dark-gray);
+            margin-bottom: var(--space-1);
+        }
+
+        .technician-role {
+            font-size: var(--text-sm);
+            color: var(--medium-gray);
+        }
+
+        .cost-breakdown {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: var(--space-6);
+            margin: var(--space-6);
+            box-shadow: var(--shadow-md);
+        }
+
+        .cost-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-4) 0;
+            border-bottom: 1px solid #f1f3f4;
+        }
+
+        .cost-item:last-child {
+            border-bottom: none;
+            font-weight: var(--font-weight-semibold);
+            font-size: var(--text-lg);
+        }
+
+        .cost-label {
+            font-size: var(--text-base);
+            color: var(--dark-gray);
+        }
+
+        .cost-value {
+            font-size: var(--text-base);
+            font-weight: var(--font-weight-medium);
+            color: var(--dark-gray);
+        }
+
+        .total-cost {
+            background: var(--gradient-primary);
+            color: var(--white);
+            border-radius: var(--radius-lg);
+            padding: var(--space-4);
+            margin-top: var(--space-4);
+            text-align: center;
+        }
+
+        .total-label {
+            font-size: var(--text-sm);
+            opacity: 0.9;
+            margin-bottom: var(--space-1);
+        }
+
+        .total-amount {
+            font-size: var(--text-2xl);
+            font-weight: var(--font-weight-bold);
+        }
+
+        .warranty-info {
+            background: rgba(40, 167, 69, 0.1);
+            border: 1px solid rgba(40, 167, 69, 0.2);
+            border-radius: var(--radius-lg);
+            padding: var(--space-4);
+            margin: var(--space-6);
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+        }
+
+        .warranty-icon {
+            width: 24px;
+            height: 24px;
+            fill: var(--success);
+            flex-shrink: 0;
+        }
+
+        .warranty-text {
+            font-size: var(--text-sm);
+            color: #155724;
+            line-height: 1.4;
+        }
+
+        .action-buttons {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 375px;
+            background: var(--white);
+            padding: var(--space-4) var(--space-6);
+            border-top: 1px solid #e9ecef;
+            display: flex;
+            gap: var(--space-4);
+        }
+
+        .btn-reject {
+            background: var(--white);
+            color: var(--danger);
+            border: 2px solid var(--danger);
+            flex: 1;
+        }
+
+        .btn-reject:hover {
+            background: rgba(220, 53, 69, 0.05);
+        }
+
+        .btn-approve {
+            background: var(--success);
+            color: var(--white);
+            border: none;
+            flex: 1;
+        }
+
+        .btn-approve:hover {
+            background: #218838;
+        }
+
+        .rejection-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: var(--space-6);
+        }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: var(--radius-2xl);
+            padding: var(--space-6);
+            width: 100%;
+            max-width: 320px;
+            text-align: center;
+        }
+
+        .modal-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(220, 53, 69, 0.1);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--space-4);
+        }
+
+        .modal-icon svg {
+            width: 30px;
+            height: 30px;
+            fill: var(--danger);
+        }
+
+        .modal-title {
+            font-size: var(--text-xl);
+            font-weight: var(--font-weight-semibold);
+            color: var(--dark-gray);
+            margin-bottom: var(--space-2);
+        }
+
+        .modal-description {
+            font-size: var(--text-base);
+            color: var(--medium-gray);
+            line-height: 1.4;
+            margin-bottom: var(--space-6);
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: var(--space-3);
+        }
+
+        .btn-cancel {
+            background: var(--light-gray);
+            color: var(--dark-gray);
+            border: none;
+            flex: 1;
+        }
+
+        .btn-confirm {
+            background: var(--danger);
+            color: var(--white);
+            border: none;
+            flex: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-container">
+        <div class="approval-container">
+            <!-- Header -->
+            <div class="approval-header">
+                <button class="back-btn" onclick="history.back()">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                    </svg>
+                </button>
+                <div class="header-info">
+                    <div class="header-title">Cost Approval Required</div>
+                    <div class="header-subtitle">#REQ-2024-002</div>
+                </div>
+            </div>
+
+            <!-- Status Alert -->
+            <div class="status-alert">
+                <svg class="alert-icon" viewBox="0 0 24 24">
+                    <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
+                </svg>
+                <div class="alert-content">
+                    <div class="alert-title">Approval Required</div>
+                    <div class="alert-description">Please review the diagnosis and approve the repair cost to proceed with the service.</div>
+                </div>
+            </div>
+
+            <!-- Diagnosis Card -->
+            <div class="diagnosis-card">
+                <h2 class="card-title">Diagnosis Report</h2>
+
+                <div class="equipment-info">
+                    <div class="equipment-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M9.5 15.5l1-4L9 10H7l-2 2v3h2.5zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+                        </svg>
+                    </div>
+                    <div class="equipment-details">
+                        <div class="equipment-name">Coffee Grinder</div>
+                        <div class="equipment-model">Model: Breville Smart Grinder Pro</div>
+                    </div>
+                </div>
+
+                <div class="diagnosis-section">
+                    <div class="section-title">Technician's Assessment</div>
+                    <div class="diagnosis-text">
+                        After thorough inspection, we've identified several issues that require immediate attention to restore your coffee grinder to optimal performance.
+                    </div>
+
+                    <div class="section-title">Issues Found</div>
+                    <ul class="issues-list">
+                        <li class="issue-item">
+                            <svg class="issue-icon" viewBox="0 0 24 24">
+                                <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
+                            </svg>
+                            <div class="issue-text">Worn grinding burrs causing inconsistent grind size</div>
+                        </li>
+                        <li class="issue-item">
+                            <svg class="issue-icon" viewBox="0 0 24 24">
+                                <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
+                            </svg>
+                            <div class="issue-text">Motor bearings need replacement due to excessive noise</div>
+                        </li>
+                        <li class="issue-item">
+                            <svg class="issue-icon" viewBox="0 0 24 24">
+                                <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
+                            </svg>
+                            <div class="issue-text">Internal cleaning and calibration required</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="technician-card">
+                    <div class="technician-avatar">MJ</div>
+                    <div class="technician-info">
+                        <div class="technician-name">Mike Johnson</div>
+                        <div class="technician-role">Equipment Specialist • 8 years experience</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cost Breakdown -->
+            <div class="cost-breakdown">
+                <h2 class="card-title">Cost Breakdown</h2>
+
+                <div class="cost-item">
+                    <div class="cost-label">Grinding Burrs Replacement</div>
+                    <div class="cost-value">$85.00</div>
+                </div>
+
+                <div class="cost-item">
+                    <div class="cost-label">Motor Bearings</div>
+                    <div class="cost-value">$45.00</div>
+                </div>
+
+                <div class="cost-item">
+                    <div class="cost-label">Labor & Service</div>
+                    <div class="cost-value">$60.00</div>
+                </div>
+
+                <div class="cost-item">
+                    <div class="cost-label">Cleaning & Calibration</div>
+                    <div class="cost-value">$25.00</div>
+                </div>
+
+                <div class="cost-item">
+                    <div class="cost-label">Tax (8%)</div>
+                    <div class="cost-value">$17.20</div>
+                </div>
+
+                <div class="cost-item">
+                    <div class="cost-label">Total Amount</div>
+                    <div class="cost-value">$232.20</div>
+                </div>
+
+                <div class="total-cost">
+                    <div class="total-label">Total Repair Cost</div>
+                    <div class="total-amount">$232.20</div>
+                </div>
+            </div>
+
+            <!-- Warranty Info -->
+            <div class="warranty-info">
+                <svg class="warranty-icon" viewBox="0 0 24 24">
+                    <path d="M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1M10,17L6,13L7.41,11.59L10,14.17L16.59,7.58L18,9L10,17Z"/>
+                </svg>
+                <div class="warranty-text">
+                    <strong>90-day warranty</strong> included on all parts and labor. If any issues arise within 90 days, we'll fix it at no additional cost.
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="btn btn-reject" onclick="showRejectionModal()">
+                    Reject
+                </button>
+                <button class="btn btn-approve" onclick="approveRepair()">
+                    Approve & Continue
+                </button>
+            </div>
+        </div>
+
+        <!-- Rejection Modal -->
+        <div class="rejection-modal" id="rejectionModal">
+            <div class="modal-content">
+                <div class="modal-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                    </svg>
+                </div>
+                <div class="modal-title">Reject Repair?</div>
+                <div class="modal-description">
+                    If you reject this repair, your equipment will be returned to you in its current condition. No charges will be applied.
+                </div>
+                <div class="modal-buttons">
+                    <button class="btn btn-cancel" onclick="closeRejectionModal()">Cancel</button>
+                    <button class="btn btn-confirm" onclick="confirmRejection()">Reject Repair</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <a href="06-home.html" class="nav-item">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                </svg>
+                Home
+            </a>
+            <a href="08-requests.html" class="nav-item active">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 2 2h16c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+                </svg>
+                Requests
+            </a>
+            <a href="07-new-request.html" class="nav-item">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                </svg>
+                New
+            </a>
+            <a href="11-chat.html" class="nav-item">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20 2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h4v3c0 .6.4 1 1 1 .2 0 .5-.1.7-.3L14.4 18H20c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
+                </svg>
+                Chat
+            </a>
+            <a href="12-profile.html" class="nav-item">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+                Profile
+            </a>
+        </div>
+    </div>
+
+    <script>
+        function showRejectionModal() {
+            document.getElementById('rejectionModal').style.display = 'flex';
+        }
+
+        function closeRejectionModal() {
+            document.getElementById('rejectionModal').style.display = 'none';
+        }
+
+        function confirmRejection() {
+            alert('Repair rejected. Your equipment will be returned to you.');
+            window.location.href = '08-requests.html';
+        }
+
+        function approveRepair() {
+            alert('Repair approved! Proceeding to payment...');
+            window.location.href = '11-payment.html';
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('rejectionModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeRejectionModal();
+            }
+        });
+    </script>
+</body>
+</html>

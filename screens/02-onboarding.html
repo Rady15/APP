@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REFIX - Onboarding</title>
+    <link rel="stylesheet" href="../design/style-guide.css">
+    <style>
+        .onboarding-container {
+            background: var(--gradient-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: var(--white);
+        }
+
+        .onboarding-header {
+            padding: var(--space-6) var(--space-6) 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .skip-btn {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-weight: var(--font-weight-medium);
+            padding: var(--space-2) var(--space-4);
+            border-radius: var(--radius-lg);
+            transition: all 0.2s ease;
+        }
+
+        .skip-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+        }
+
+        .slide-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: var(--space-8) var(--space-6);
+            text-align: center;
+        }
+
+        .slide {
+            display: none;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .illustration {
+            width: 280px;
+            height: 280px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-2xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--space-8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .illustration-icon {
+            width: 120px;
+            height: 120px;
+            fill: var(--white);
+            opacity: 0.9;
+        }
+
+        .slide-title {
+            font-size: var(--text-2xl);
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--space-4);
+            line-height: 1.3;
+        }
+
+        .slide-description {
+            font-size: var(--text-lg);
+            font-weight: var(--font-weight-light);
+            opacity: 0.9;
+            line-height: 1.5;
+            max-width: 300px;
+        }
+
+        .onboarding-footer {
+            padding: var(--space-6);
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-bottom: var(--space-6);
+        }
+
+        .dot-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: var(--radius-full);
+            background: rgba(255, 255, 255, 0.3);
+            margin: 0 var(--space-1);
+            transition: all 0.3s ease;
+        }
+
+        .dot-indicator.active {
+            background: var(--white);
+            width: 24px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: var(--space-4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            flex: 1;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--white);
+        }
+
+        .btn-primary {
+            flex: 1;
+            background: var(--white);
+            color: var(--primary-blue);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-container">
+        <div class="onboarding-container">
+            <div class="onboarding-header">
+                <div></div>
+                <a href="03-login.html" class="skip-btn">Skip</a>
+            </div>
+
+            <div class="slide-container">
+                <!-- Slide 1 -->
+                <div class="slide active" data-slide="1">
+                    <div class="illustration">
+                        <svg class="illustration-icon" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                    </div>
+                    <h2 class="slide-title">Request Equipment Maintenance Easily</h2>
+                    <p class="slide-description">Submit maintenance requests for your café equipment with just a few taps. Quick, simple, and efficient.</p>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="slide" data-slide="2">
+                    <div class="illustration">
+                        <svg class="illustration-icon" viewBox="0 0 24 24">
+                            <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM12 17c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM15.1 8H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                        </svg>
+                    </div>
+                    <h2 class="slide-title">Choose Pickup & Delivery Method</h2>
+                    <p class="slide-description">Flexible service options - we can pick up and deliver, or you can choose what works best for your café.</p>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="slide" data-slide="3">
+                    <div class="illustration">
+                        <svg class="illustration-icon" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm3.5 6L12 10.5 8.5 8 12 5.5 15.5 8zM12 19c-3.87 0-7-3.13-7-7 0-.84.16-1.65.43-2.4l2.71 2.71L12 16.17l3.86-3.86 2.71-2.71c.27.75.43 1.56.43 2.4 0 3.87-3.13 7-7 7z"/>
+                        </svg>
+                    </div>
+                    <h2 class="slide-title">Get Updates & Approve Costs Instantly</h2>
+                    <p class="slide-description">Stay informed with real-time updates and approve repair costs directly from the app. Complete transparency.</p>
+                </div>
+            </div>
+
+            <div class="onboarding-footer">
+                <div class="pagination">
+                    <div class="dot-indicator active"></div>
+                    <div class="dot-indicator"></div>
+                    <div class="dot-indicator"></div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-outline" id="prevBtn" style="display: none;">Previous</button>
+                    <button class="btn btn-primary" id="nextBtn">Next</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 3;
+
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot-indicator');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+
+            slides[n - 1].classList.add('active');
+            dots[n - 1].classList.add('active');
+
+            // Update buttons
+            if (n === 1) {
+                prevBtn.style.display = 'none';
+                nextBtn.textContent = 'Next';
+            } else if (n === totalSlides) {
+                prevBtn.style.display = 'block';
+                nextBtn.textContent = 'Get Started';
+            } else {
+                prevBtn.style.display = 'block';
+                nextBtn.textContent = 'Next';
+            }
+        }
+
+        nextBtn.addEventListener('click', () => {
+            if (currentSlide < totalSlides) {
+                currentSlide++;
+                showSlide(currentSlide);
+            } else {
+                window.location.href = '03-login.html';
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentSlide > 1) {
+                currentSlide--;
+                showSlide(currentSlide);
+            }
+        });
+
+        // Initialize
+        showSlide(currentSlide);
+    </script>
+</body>
+</html>

@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REFIX - Chat Support</title>
+    <link rel="stylesheet" href="../design/style-guide.css">
+    <style>
+        .chat-container {
+            background: var(--light-gray);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 80px;
+        }
+
+        .chat-header {
+            background: var(--gradient-primary);
+            padding: var(--space-6);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: var(--radius-full);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+        }
+
+        .back-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--white);
+        }
+
+        .contact-info {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+        }
+
+        .contact-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: var(--radius-full);
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: var(--font-weight-bold);
+            font-size: var(--text-lg);
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-details {
+            flex: 1;
+        }
+
+        .contact-name {
+            font-size: var(--text-lg);
+            font-weight: var(--font-weight-semibold);
+            margin-bottom: var(--space-1);
+        }
+
+        .contact-status {
+            font-size: var(--text-sm);
+            opacity: 0.9;
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #4ade80;
+            border-radius: var(--radius-full);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: var(--space-2);
+        }
+
+        .action-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: var(--radius-full);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+        }
+
+        .action-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--white);
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: var(--space-6);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-4);
+            overflow-y: auto;
+        }
+
+        .message {
+            display: flex;
+            gap: var(--space-3);
+            max-width: 85%;
+        }
+
+        .message.sent {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-full);
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: var(--text-sm);
+            font-weight: var(--font-weight-medium);
+            flex-shrink: 0;
+        }
+
+        .message.sent .message-avatar {
+            background: var(--medium-gray);
+        }
+
+        .message-content {
+            flex: 1;
+        }
+
+        .message-bubble {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: var(--space-4);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: var(--space-1);
+        }
+
+        .message.sent .message-bubble {
+            background: var(--gradient-primary);
+            color: var(--white);
+        }
+
+        .message-text {
+            font-size: var(--text-base);
+            line-height: 1.4;
+            margin: 0;
+        }
+
+        .message-time {
+            font-size: var(--text-xs);
+            color: var(--medium-gray);
+            padding: 0 var(--space-2);
+        }
+
+        .message.sent .message-time {
+            text-align: right;
+        }
+
+        .message-image {
+            width: 200px;
+            height: 150px;
+            background: var(--light-gray);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--space-2);
+            cursor: pointer;
+        }
+
+        .message-image svg {
+            width: 40px;
+            height: 40px;
+            fill: var(--medium-gray);
+        }
+
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            padding: var(--space-4);
+        }
+
+        .typing-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-full);
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: var(--text-sm);
+            font-weight: var(--font-weight-medium);
+        }
+
+        .typing-bubble {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: var(--space-4);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: var(--space-1);
+        }
+
+        .typing-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--medium-gray);
+            border-radius: var(--radius-full);
+            animation: typingDot 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typingDot {
+            0%, 80%, 100% {
+                opacity: 0.3;
+                transform: scale(0.8);
+            }
+            40% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .chat-input-container {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 375px;
+            background: var(--white);
+            padding: var(--space-4) var(--space-6);
+            border-top: 1px solid #e9ecef;
+        }
+
+        .chat-input-wrapper {
+            display: flex;
+            align-items: flex-end;
+            gap: var(--space-3);
+            background: var(--light-gray);
+            border-radius: var(--radius-2xl);
+            padding: var(--space-2);
+        }
+
+        .input-actions {
+            display: flex;
+            gap: var(--space-1);
+        }
+
+        .input-action-btn {
+            background: transparent;
+            border: none;
+            border-radius: var(--radius-full);
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--medium-gray);
+            transition: all 0.2s ease;
+        }
+
+        .input-action-btn:hover {
+            background: rgba(0, 0, 0, 0.05);
+            color: var(--primary-blue);
+        }
+
+        .input-action-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        .chat-input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: var(--space-3) var(--space-2);
+            font-size: var(--text-base);
+            font-family: inherit;
+            resize: none;
+            max-height: 100px;
+            min-height: 20px;
+        }
+
+        .chat-input:focus {
+            outline: none;
+        }
+
+        .send-btn {
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: var(--radius-full);
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .send-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .send-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .send-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: var(--white);
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: var(--space-2);
+            padding: var(--space-4) var(--space-6) 0;
+            overflow-x: auto;
+        }
+
+        .quick-action {
+            background: var(--white);
+            border: 1px solid #e9ecef;
+            border-radius: var(--radius-full);
+            padding: var(--space-2) var(--space-4);
+            font-size: var(--text-sm);
+            color: var(--dark-gray);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+
+        .quick-action:hover {
+            border-color: var(--primary-blue);
+            background: rgba(0, 72, 117, 0.05);
+            color: var(--primary-blue);
+        }
+
+        .date-separator {
+            text-align: center;
+            margin: var(--space-6) 0 var(--space-4);
+        }
+
+        .date-text {
+            background: var(--white);
+            color: var(--medium-gray);
+            font-size: var(--text-xs);
+            padding: var(--space-2) var(--space-4);
+            border-radius: var(--radius-full);
+            display: inline-block;
+            box-shadow: var(--shadow-sm);
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-container">
+        <div class="chat-container">
+            <!-- Header -->
+            <div class="chat-header">
+                <button class="back-btn" onclick="history.back()">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                    </svg>
+                </button>
+                
+                <div class="contact-info">
+                    <div class="contact-avatar">JS</div>
+                    <div class="contact-details">
+                        <div class="contact-name">John Smith</div>
+                        <div class="contact-status">
+                            <div class="status-dot"></div>
+                            Online • Senior Technician
+                        </div>
+                    </div>
+                </div>
+
+                <div class="header-actions">
+                    <button class="action-btn">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                        </svg>
+                    </button>
+                    <button class="action-btn">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <div class="quick-action" onclick="sendQuickMessage('What\'s the status of my repair?')">Status Update</div>
+                <div class="quick-action" onclick="sendQuickMessage('When will my equipment be ready?')">Delivery Time</div>
+                <div class="quick-action" onclick="sendQuickMessage('I have a question about the cost')">Cost Question</div>
+                <div class="quick-action" onclick="sendQuickMessage('Thank you for the service!')">Thank You</div>
+            </div>
+
+            <!-- Messages -->
+            <div class="chat-messages" id="chatMessages">
+                <div class="date-separator">
+                    <div class="date-text">Today</div>
+                </div>
+
+                <!-- Received Message -->
+                <div class="message">
+                    <div class="message-avatar">JS</div>
+                    <div class="message-content">
+                        <div class="message-bubble">
+                            <p class="message-text">Hello! I'm John, your assigned technician for the espresso machine repair. I've completed the initial diagnosis.</p>
+                        </div>
+                        <div class="message-time">2:30 PM</div>
+                    </div>
+                </div>
+
+                <!-- Received Message with Image -->
+                <div class="message">
+                    <div class="message-avatar">JS</div>
+                    <div class="message-content">
+                        <div class="message-bubble">
+                            <div class="message-image">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+                                </svg>
+                            </div>
+                            <p class="message-text">Here's what I found - the heating element needs replacement and the water pump requires servicing.</p>
+                        </div>
+                        <div class="message-time">2:32 PM</div>
+                    </div>
+                </div>
+
+                <!-- Sent Message -->
+                <div class="message sent">
+                    <div class="message-avatar">You</div>
+                    <div class="message-content">
+                        <div class="message-bubble">
+                            <p class="message-text">Thanks for the update! How long will the repair take?</p>
+                        </div>
+                        <div class="message-time">2:35 PM</div>
+                    </div>
+                </div>
+
+                <!-- Received Message -->
+                <div class="message">
+                    <div class="message-avatar">JS</div>
+                    <div class="message-content">
+                        <div class="message-bubble">
+                            <p class="message-text">The repair will take approximately 2-3 business days once you approve the cost estimate. I'll send you the detailed breakdown shortly.</p>
+                        </div>
+                        <div class="message-time">2:37 PM</div>
+                    </div>
+                </div>
+
+                <!-- Sent Message -->
+                <div class="message sent">
+                    <div class="message-avatar">You</div>
+                    <div class="message-content">
+                        <div class="message-bubble">
+                            <p class="message-text">Perfect! I'll wait for the cost estimate.</p>
+                        </div>
+                        <div class="message-time">2:38 PM</div>
+                    </div>
+                </div>
+
+                <!-- Received Message -->
+                <div class="message">
+                    <div class="message-avatar">JS</div>
+                    <div class="message-content">
+                        <div class="message-bubble">
+                            <p class="message-text">Great! I've just sent the cost approval request to your app. You can review and approve it from the requests section. Let me know if you have any questions!</p>
+                        </div>
+                        <div class="message-time">2:45 PM</div>
+                    </div>
+                </div>
+
+                <!-- Typing Indicator -->
+                <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                    <div class="typing-avatar">JS</div>
+                    <div class="typing-bubble">
+                        <div class="typing-dots">
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input -->
+            <div class="chat-input-container">
+                <div class="chat-input-wrapper">
+                    <div class="input-actions">
+                        <button class="input-action-btn" onclick="attachFile()">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M16.5 6v11.5c0 2.21-1.79 4-4 4s-4-1.79-4-4V5c0-1.38 1.12-2.5 2.5-2.5s2.5 1.12 2.5 2.5v10.5c0 .55-.45 1-1 1s-1-.45-1-1V6H10v9.5c0 1.38 1.12 2.5 2.5 2.5s2.5-1.12 2.5-2.5V5c0-2.21-1.79-4-4-4S7 2.79 7 5v12.5c0 3.04 2.46 5.5 5.5 5.5s5.5-2.46 5.5-5.5V6h-1.5z"/>
+                            </svg>
+                        </button>
+                        <button class="input-action-btn" onclick="attachImage()">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+                            </svg>
+                        </button>
+                    </div>
+                    
+                    <textarea class="chat-input" id="messageInput" placeholder="Type a message..." rows="1"></textarea>
+                    
+                    <button class="send-btn" id="sendBtn" onclick="sendMessage()" disabled>
+                        <svg viewBox="0 0 24 24">
+                            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <a href="06-home.html" class="nav-item">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                </svg>
+                Home
+            </a>
+            <a href="08-requests.html" class="nav-item">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 2 2h16c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+                </svg>
+                Requests
+            </a>
+            <a href="07-new-request.html" class="nav-item">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                </svg>
+                New
+            </a>
+            <a href="11-chat.html" class="nav-item active">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20 2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h4v3c0 .6.4 1 1 1 .2 0 .5-.1.7-.3L14.4 18H20c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
+                </svg>
+                Chat
+            </a>
+            <a href="12-profile.html" class="nav-item">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+                Profile
+            </a>
+        </div>
+    </div>
+
+    <script>
+        const messageInput = document.getElementById('messageInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const chatMessages = document.getElementById('chatMessages');
+        const typingIndicator = document.getElementById('typingIndicator');
+
+        // Auto-resize textarea
+        messageInput.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = Math.min(this.scrollHeight, 100) + 'px';
+            
+            // Enable/disable send button
+            sendBtn.disabled = this.value.trim().length === 0;
+        });
+
+        // Send message on Enter (but allow Shift+Enter for new line)
+        messageInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                if (!sendBtn.disabled) {
+                    sendMessage();
+                }
+            }
+        });
+
+        function sendMessage() {
+            const message = messageInput.value.trim();
+            if (!message) return;
+
+            // Add sent message
+            addMessage(message, true);
+            
+            // Clear input
+            messageInput.value = '';
+            messageInput.style.height = 'auto';
+            sendBtn.disabled = true;
+
+            // Show typing indicator
+            showTypingIndicator();
+
+            // Simulate response after 2 seconds
+            setTimeout(() => {
+                hideTypingIndicator();
+                addMessage("Thanks for your message! I'll get back to you shortly.", false);
+            }, 2000);
+        }
+
+        function sendQuickMessage(message) {
+            addMessage(message, true);
+            
+            // Show typing indicator
+            showTypingIndicator();
+
+            // Simulate response
+            setTimeout(() => {
+                hideTypingIndicator();
+                let response = "Thanks for your question! ";
+                
+                if (message.includes('status')) {
+                    response += "Your repair is currently in progress. I'll update you once it's complete.";
+                } else if (message.includes('ready')) {
+                    response += "Your equipment should be ready by tomorrow afternoon. I'll notify you once it's done.";
+                } else if (message.includes('cost')) {
+                    response += "I'd be happy to explain the cost breakdown. Which part would you like me to clarify?";
+                } else if (message.includes('Thank you')) {
+                    response += "You're very welcome! It's my pleasure to help you.";
+                } else {
+                    response += "I'll look into that for you right away.";
+                }
+                
+                addMessage(response, false);
+            }, 1500);
+        }
+
+        function addMessage(text, isSent) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isSent ? 'sent' : ''}`;
+            
+            const currentTime = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            
+            messageDiv.innerHTML = `
+                <div class="message-avatar">${isSent ? 'You' : 'JS'}</div>
+                <div class="message-content">
+                    <div class="message-bubble">
+                        <p class="message-text">${text}</p>
+                    </div>
+                    <div class="message-time">${currentTime}</div>
+                </div>
+            `;
+
+            chatMessages.insertBefore(messageDiv, typingIndicator);
+            scrollToBottom();
+        }
+
+        function showTypingIndicator() {
+            typingIndicator.style.display = 'flex';
+            scrollToBottom();
+        }
+
+        function hideTypingIndicator() {
+            typingIndicator.style.display = 'none';
+        }
+
+        function scrollToBottom() {
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function attachFile() {
+            // Simulate file attachment
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '*/*';
+            input.onchange = function(e) {
+                if (e.target.files.length > 0) {
+                    const fileName = e.target.files[0].name;
+                    addMessage(`📎 Attached: ${fileName}`, true);
+                }
+            };
+            input.click();
+        }
+
+        function attachImage() {
+            // Simulate image attachment
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            input.onchange = function(e) {
+                if (e.target.files.length > 0) {
+                    const fileName = e.target.files[0].name;
+                    addMessage(`🖼️ Image: ${fileName}`, true);
+                }
+            };
+            input.click();
+        }
+
+        // Initialize
+        scrollToBottom();
+    </script>
+</body>
+</html>

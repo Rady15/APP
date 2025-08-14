@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REFIX - My Requests</title>
+    <link rel="stylesheet" href="../design/style-guide.css">
+    <style>
+        .requests-container {
+            background: var(--light-gray);
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+
+        .requests-header {
+            background: var(--gradient-primary);
+            padding: var(--space-8) var(--space-6) var(--space-6);
+            color: var(--white);
+            border-radius: 0 0 var(--radius-2xl) var(--radius-2xl);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-6);
+        }
+
+        .header-title {
+            font-size: var(--text-2xl);
+            font-weight: var(--font-weight-bold);
+        }
+
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: var(--radius-lg);
+            padding: var(--space-3);
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+        }
+
+        .filter-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--white);
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: var(--space-4) var(--space-4) var(--space-4) var(--space-12);
+            border: none;
+            border-radius: var(--radius-xl);
+            background: rgba(255, 255, 255, 0.15);
+            color: var(--white);
+            font-size: var(--text-base);
+            backdrop-filter: blur(10px);
+        }
+
+        .search-input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .search-input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: var(--space-4);
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            fill: rgba(255, 255, 255, 0.7);
+        }
+
+        .filter-tabs {
+            background: var(--white);
+            margin: var(--space-6);
+            border-radius: var(--radius-xl);
+            padding: var(--space-2);
+            display: flex;
+            box-shadow: var(--shadow-md);
+        }
+
+        .filter-tab {
+            flex: 1;
+            padding: var(--space-3) var(--space-4);
+            border: none;
+            background: transparent;
+            border-radius: var(--radius-lg);
+            font-size: var(--text-sm);
+            font-weight: var(--font-weight-medium);
+            color: var(--medium-gray);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-tab.active {
+            background: var(--gradient-primary);
+            color: var(--white);
+        }
+
+        .requests-list {
+            padding: 0 var(--space-6);
+        }
+
+        .request-card {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: var(--space-5);
+            margin-bottom: var(--space-4);
+            box-shadow: var(--shadow-md);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .request-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .request-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: var(--space-4);
+        }
+
+        .request-info {
+            flex: 1;
+        }
+
+        .request-id {
+            font-size: var(--text-xs);
+            color: var(--medium-gray);
+            margin-bottom: var(--space-1);
+        }
+
+        .request-title {
+            font-size: var(--text-lg);
+            font-weight: var(--font-weight-semibold);
+            color: var(--dark-gray);
+            margin-bottom: var(--space-1);
+        }
+
+        .request-date {
+            font-size: var(--text-sm);
+            color: var(--medium-gray);
+        }
+
+        .request-status {
+            margin-left: var(--space-4);
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: var(--space-2) var(--space-3);
+            border-radius: var(--radius-full);
+            font-size: var(--text-xs);
+            font-weight: var(--font-weight-medium);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .status-pending {
+            background: rgba(23, 162, 184, 0.1);
+            color: var(--info);
+        }
+
+        .status-progress {
+            background: rgba(255, 193, 7, 0.1);
+            color: #856404;
+        }
+
+        .status-approval {
+            background: rgba(220, 53, 69, 0.1);
+            color: var(--danger);
+        }
+
+        .status-completed {
+            background: rgba(40, 167, 69, 0.1);
+            color: var(--success);
+        }
+
+        .request-details {
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+        }
+
+        .equipment-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--light-gray);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .equipment-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--medium-gray);
+        }
+
+        .request-description {
+            flex: 1;
+        }
+
+        .equipment-name {
+            font-size: var(--text-base);
+            font-weight: var(--font-weight-medium);
+            color: var(--dark-gray);
+            margin-bottom: var(--space-1);
+        }
+
+        .problem-summary {
+            font-size: var(--text-sm);
+            color: var(--medium-gray);
+            line-height: 1.4;
+        }
+
+        .technician-info {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            margin-top: var(--space-4);
+            padding-top: var(--space-4);
+            border-top: 1px solid #f1f3f4;
+        }
+
+        .technician-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-full);
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: var(--text-sm);
+            font-weight: var(--font-weight-medium);
+        }
+
+        .technician-details {
+            flex: 1;
+        }
+
+        .technician-name {
+            font-size: var(--text-sm);
+            font-weight: var(--font-weight-medium);
+            color: var(--dark-gray);
+        }
+
+        .technician-role {
+            font-size: var(--text-xs);
+            color: var(--medium-gray);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: var(--space-16) var(--space-6);
+        }
+
+        .empty-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--light-gray);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--space-6);
+        }
+
+        .empty-icon svg {
+            width: 40px;
+            height: 40px;
+            fill: var(--medium-gray);
+        }
+
+        .empty-title {
+            font-size: var(--text-xl);
+            font-weight: var(--font-weight-semibold);
+            color: var(--dark-gray);
+            margin-bottom: var(--space-2);
+        }
+
+        .empty-description {
+            font-size: var(--text-base);
+            color: var(--medium-gray);
+            margin-bottom: var(--space-6);
+        }
+
+        .filter-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: flex-end;
+            z-index: 1000;
+        }
+
+        .filter-content {
+            background: var(--white);
+            border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
+            padding: var(--space-6);
+            width: 100%;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .filter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-6);
+        }
+
+        .filter-title {
+            font-size: var(--text-xl);
+            font-weight: var(--font-weight-semibold);
+            color: var(--dark-gray);
+        }
+
+        .close-btn {
+            background: var(--light-gray);
+            border: none;
+            border-radius: var(--radius-full);
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .close-btn svg {
+            width: 16px;
+            height: 16px;
+            fill: var(--dark-gray);
+        }
+
+        .filter-section {
+            margin-bottom: var(--space-6);
+        }
+
+        .filter-section-title {
+            font-size: var(--text-base);
+            font-weight: var(--font-weight-semibold);
+            color: var(--dark-gray);
+            margin-bottom: var(--space-3);
+        }
+
+        .filter-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-2);
+        }
+
+        .filter-option {
+            padding: var(--space-2) var(--space-4);
+            border: 2px solid #e9ecef;
+            border-radius: var(--radius-full);
+            background: var(--white);
+            color: var(--dark-gray);
+            font-size: var(--text-sm);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-option.selected {
+            border-color: var(--primary-blue);
+            background: rgba(0, 72, 117, 0.1);
+            color: var(--primary-blue);
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-container">
+        <div class="requests-container">
+            <!-- Header -->
+            <div class="requests-header">
+                <div class="header-top">
+                    <h1 class="header-title">My Requests</h1>
+                    <button class="filter-btn" onclick="openFilterModal()">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M10 18h4v-2h-4v2zM3 6v2h18V6H3zm3 7h12v-2H6v2z"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="search-container">
+                    <svg class="search-icon" viewBox="0 0 24 24">
+                        <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                    </svg>
+                    <input type="text" class="search-input" placeholder="Search requests..." id="searchInput">
+                </div>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="filter-tabs">
+                <button class="filter-tab active" data-filter="all">All</button>
+                <button class="filter-tab" data-filter="pending">Pending</button>
+                <button class="filter-tab" data-filter="progress">In Progress</button>
+                <button class="filter-tab" data-filter="completed">Completed</button>
+            </div>
+
+            <!-- Requests List -->
+            <div class="requests-list" id="requestsList">
+                <!-- Request Card 1 -->
+                <div class="request-card" onclick="window.location.href='09-order-tracking.html'">
+                    <div class="request-header">
+                        <div class="request-info">
+                            <div class="request-id">#REQ-2024-001</div>
+                            <div class="request-title">Espresso Machine Repair</div>
+                            <div class="request-date">Submitted on Mar 15, 2024</div>
+                        </div>
+                        <div class="request-status">
+                            <div class="status-badge status-progress">In Progress</div>
+                        </div>
+                    </div>
+
+                    <div class="request-details">
+                        <div class="equipment-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M18.5 3H6c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h12.5c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM18 19H6V5h12v14z"/>
+                            </svg>
+                        </div>
+                        <div class="request-description">
+                            <div class="equipment-name">Espresso Machine</div>
+                            <div class="problem-summary">Machine not heating properly, steam wand not working</div>
+                        </div>
+                    </div>
+
+                    <div class="technician-info">
+                        <div class="technician-avatar">JS</div>
+                        <div class="technician-details">
+                            <div class="technician-name">John Smith</div>
+                            <div class="technician-role">Senior Technician</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Request Card 2 -->
+                <div class="request-card" onclick="window.location.href='10-cost-approval.html'">
+                    <div class="request-header">
+                        <div class="request-info">
+                            <div class="request-id">#REQ-2024-002</div>
+                            <div class="request-title">Coffee Grinder Service</div>
+                            <div class="request-date">Submitted on Mar 12, 2024</div>
+                        </div>
+                        <div class="request-status">
+                            <div class="status-badge status-approval">Awaiting Approval</div>
+                        </div>
+                    </div>
+
+                    <div class="request-details">
+                        <div class="equipment-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M9.5 15.5l1-4L9 10H7l-2 2v3h2.5zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+                            </svg>
+                        </div>
+                        <div class="request-description">
+                            <div class="equipment-name">Coffee Grinder</div>
+                            <div class="problem-summary">Grinding inconsistently, making loud noises</div>
+                        </div>
+                    </div>
+
+                    <div class="technician-info">
+                        <div class="technician-avatar">MJ</div>
+                        <div class="technician-details">
+                            <div class="technician-name">Mike Johnson</div>
+                            <div class="technician-role">Equipment Specialist</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Request Card 3 -->
+                <div class="request-card">
+                    <div class="request-header">
+                        <div class="request-info">
+                            <div class="request-id">#REQ-2024-003</div>
+                            <div class="request-title">Refrigerator Maintenance</div>
+                            <div class="request-date">Submitted on Mar 10, 2024</div>
+                        </div>
+                        <div class="request-status">
+                            <div class="status-badge status-completed">Completed</div>
+                        </div>
+                    </div>
+
+                    <div class="request-details">
+                        <div class="equipment-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M9 11H7v6h2v-6zm4 0h-2v6h2v-6zm4 0h-2v6h2v-6zm2.5-9H19V1h-2v1H7V1H5v1H3.5C2.67 2 2 2.67 2 3.5v15C2 19.33 2.67 20 3.5 20h17c.83 0 1.5-.67 1.5-1.5v-15C22 2.67 21.33 2 20.5 2z"/>
+                            </svg>
+                        </div>
+                        <div class="request-description">
+                            <div class="equipment-name">Refrigerator</div>
+                            <div class="problem-summary">Regular maintenance and cleaning service</div>
+                        </div>
+                    </div>
+
+                    <div class="technician-info">
+                        <div class="technician-avatar">SA</div>
+                        <div class="technician-details">
+                            <div class="technician-name">Sarah Adams</div>
+                            <div class="technician-role">Maintenance Technician</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Request Card 4 -->
+                <div class="request-card">
+                    <div class="request-header">
+                        <div class="request-info">
+                            <div class="request-id">#REQ-2024-004</div>
+                            <div class="request-title">Dishwasher Repair</div>
+                            <div class="request-date">Submitted on Mar 8, 2024</div>
+                        </div>
+                        <div class="request-status">
+                            <div class="status-badge status-pending">Pending</div>
+                        </div>
+                    </div>
+
+                    <div class="request-details">
+                        <div class="equipment-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M8 17l4-4 4 4-4 4-4-4zm0-10l4-4 4 4-4 4-4-4z"/>
+                            </svg>
+                        </div>
+                        <div class="request-description">
+                            <div class="equipment-name">Dishwasher</div>
+                            <div class="problem-summary">Not draining properly, water pooling at bottom</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter Modal -->
+        <div class="filter-modal" id="filterModal">
+            <div class="filter-content">
+                <div class="filter-header">
+                    <h3 class="filter-title">Filter Requests</h3>
+                    <button class="close-btn" onclick="closeFilterModal()">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="filter-section">
+                    <div class="filter-section-title">Status</div>
+                    <div class="filter-options">
+                        <div class="filter-option selected">All</div>
+                        <div class="filter-option">Pending</div>
+                        <div class="filter-option">In Progress</div>
+                        <div class="filter-option">Awaiting Approval</div>
+                        <div class="filter-option">Completed</div>
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <div class="filter-section-title">Equipment Type</div>
+                    <div class="filter-options">
+                        <div class="filter-option selected">All Equipment</div>
+                        <div class="filter-option">Espresso Machine</div>
+                        <div class="filter-option">Coffee Grinder</div>
+                        <div class="filter-option">Refrigerator</div>
+                        <div class="filter-option">Dishwasher</div>
+                        <div class="filter-option">Oven</div>
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <div class="filter-section-title">Date Range</div>
+                    <div class="filter-options">
+                        <div class="filter-option selected">All Time</div>
+                        <div class="filter-option">Last 7 Days</div>
+                        <div class="filter-option">Last 30 Days</div>
+                        <div class="filter-option">Last 3 Months</div>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: var(--space-4); margin-top: var(--space-8);">
+                    <button class="btn btn-secondary" style="flex: 1;" onclick="clearFilters()">Clear All</button>
+                    <button class="btn btn-primary" style="flex: 1;" onclick="applyFilters()">Apply Filters</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <a href="06-home.html" class="nav-item">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                </svg>
+                Home
+            </a>
+            <a href="08-requests.html" class="nav-item active">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 2 2h16c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+                </svg>
+                Requests
+            </a>
+            <a href="07-new-request.html" class="nav-item">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                </svg>
+                New
+            </a>
+            <a href="11-chat.html" class="nav-item">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20 2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h4v3c0 .6.4 1 1 1 .2 0 .5-.1.7-.3L14.4 18H20c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
+                </svg>
+                Chat
+            </a>
+            <a href="12-profile.html" class="nav-item">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+                Profile
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Filter tabs functionality
+        document.querySelectorAll('.filter-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                const filter = this.dataset.filter;
+                filterRequests(filter);
+            });
+        });
+
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const requestCards = document.querySelectorAll('.request-card');
+            
+            requestCards.forEach(card => {
+                const title = card.querySelector('.request-title').textContent.toLowerCase();
+                const description = card.querySelector('.problem-summary').textContent.toLowerCase();
+                const id = card.querySelector('.request-id').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || description.includes(searchTerm) || id.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        function filterRequests(filter) {
+            const requestCards = document.querySelectorAll('.request-card');
+            
+            requestCards.forEach(card => {
+                const status = card.querySelector('.status-badge').textContent.toLowerCase();
+                
+                if (filter === 'all') {
+                    card.style.display = 'block';
+                } else if (filter === 'pending' && status.includes('pending')) {
+                    card.style.display = 'block';
+                } else if (filter === 'progress' && status.includes('progress')) {
+                    card.style.display = 'block';
+                } else if (filter === 'completed' && status.includes('completed')) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function openFilterModal() {
+            document.getElementById('filterModal').style.display = 'flex';
+        }
+
+        function closeFilterModal() {
+            document.getElementById('filterModal').style.display = 'none';
+        }
+
+        function clearFilters() {
+            document.querySelectorAll('.filter-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            document.querySelectorAll('.filter-option')[0].classList.add('selected');
+            document.querySelectorAll('.filter-option')[5].classList.add('selected');
+            document.querySelectorAll('.filter-option')[10].classList.add('selected');
+        }
+
+        function applyFilters() {
+            // Apply selected filters
+            closeFilterModal();
+        }
+
+        // Filter option selection
+        document.querySelectorAll('.filter-option').forEach(option => {
+            option.addEventListener('click', function() {
+                const section = this.closest('.filter-section');
+                section.querySelectorAll('.filter-option').forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+
+        // Close modal when clicking outside
+        document.getElementById('filterModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeFilterModal();
+            }
+        });
+    </script>
+</body>
+</html>

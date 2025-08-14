@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REFIX - Mobile App Prototype</title>
+    <link rel="stylesheet" href="design/style-guide.css">
+    <style>
+        .prototype-container {
+            background: var(--light-gray);
+            min-height: 100vh;
+            padding: var(--space-8) var(--space-6);
+        }
+
+        .prototype-header {
+            text-align: center;
+            margin-bottom: var(--space-8);
+        }
+
+        .logo-container {
+            width: 120px;
+            height: 120px;
+            background: var(--gradient-primary);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--space-6);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            fill: var(--white);
+        }
+
+        .app-title {
+            font-size: var(--text-4xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--primary-blue);
+            margin-bottom: var(--space-2);
+            letter-spacing: 0.1em;
+        }
+
+        .app-subtitle {
+            font-size: var(--text-lg);
+            color: var(--medium-gray);
+            margin-bottom: var(--space-2);
+        }
+
+        .app-description {
+            font-size: var(--text-base);
+            color: var(--medium-gray);
+            line-height: 1.5;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .screens-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-6);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .screen-category {
+            background: var(--white);
+            border-radius: var(--radius-2xl);
+            padding: var(--space-6);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .category-title {
+            font-size: var(--text-xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--dark-gray);
+            margin-bottom: var(--space-4);
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+        }
+
+        .category-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--gradient-primary);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .category-icon svg {
+            width: 18px;
+            height: 18px;
+            fill: var(--white);
+        }
+
+        .screen-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-3);
+        }
+
+        .screen-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--space-4);
+            background: var(--light-gray);
+            border-radius: var(--radius-lg);
+            text-decoration: none;
+            color: var(--dark-gray);
+            transition: all 0.2s ease;
+            border: 2px solid transparent;
+        }
+
+        .screen-link:hover {
+            background: rgba(0, 72, 117, 0.05);
+            border-color: var(--primary-blue);
+            transform: translateY(-1px);
+        }
+
+        .screen-info {
+            flex: 1;
+        }
+
+        .screen-name {
+            font-size: var(--text-base);
+            font-weight: var(--font-weight-semibold);
+            margin-bottom: var(--space-1);
+        }
+
+        .screen-description {
+            font-size: var(--text-sm);
+            color: var(--medium-gray);
+        }
+
+        .screen-arrow {
+            width: 20px;
+            height: 20px;
+            fill: var(--medium-gray);
+            transition: transform 0.2s ease;
+        }
+
+        .screen-link:hover .screen-arrow {
+            transform: translateX(4px);
+            fill: var(--primary-blue);
+        }
+
+        .quick-start {
+            background: var(--gradient-primary);
+            color: var(--white);
+            border-radius: var(--radius-2xl);
+            padding: var(--space-8);
+            text-align: center;
+            margin-bottom: var(--space-8);
+        }
+
+        .quick-start-title {
+            font-size: var(--text-2xl);
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--space-4);
+        }
+
+        .quick-start-buttons {
+            display: flex;
+            gap: var(--space-4);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .quick-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--white);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: var(--space-3) var(--space-6);
+            border-radius: var(--radius-xl);
+            text-decoration: none;
+            font-weight: var(--font-weight-medium);
+            transition: all 0.2s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .quick-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-4);
+            margin-top: var(--space-8);
+        }
+
+        .feature-card {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: var(--space-6);
+            text-align: center;
+            box-shadow: var(--shadow-md);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--space-4);
+        }
+
+        .feature-icon svg {
+            width: 30px;
+            height: 30px;
+            fill: var(--white);
+        }
+
+        .feature-title {
+            font-size: var(--text-lg);
+            font-weight: var(--font-weight-semibold);
+            color: var(--dark-gray);
+            margin-bottom: var(--space-2);
+        }
+
+        .feature-description {
+            font-size: var(--text-sm);
+            color: var(--medium-gray);
+            line-height: 1.4;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: var(--space-16);
+            padding-top: var(--space-8);
+            border-top: 1px solid #e9ecef;
+            color: var(--medium-gray);
+        }
+
+        @media (max-width: 768px) {
+            .screens-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .quick-start-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .quick-btn {
+                width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="prototype-container">
+        <!-- Header -->
+        <div class="prototype-header">
+            <div class="logo-container">
+                <svg class="logo-icon" viewBox="0 0 24 24">
+                    <path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/>
+                    <path d="M14.5 6.5L17 4l3 3-2.5 2.5"/>
+                </svg>
+            </div>
+            <h1 class="app-title">REFIX</h1>
+            <p class="app-subtitle">Café Equipment Maintenance Service</p>
+            <p class="app-description">
+                A complete mobile application prototype for café equipment maintenance services. 
+                Features modern UI/UX design with intuitive navigation and comprehensive functionality.
+            </p>
+        </div>
+
+        <!-- Quick Start -->
+        <div class="quick-start">
+            <h2 class="quick-start-title">Quick Start</h2>
+            <div class="quick-start-buttons">
+                <a href="screens/01-splash.html" class="quick-btn">🚀 Start Demo</a>
+                <a href="screens/06-home.html" class="quick-btn">🏠 Home Dashboard</a>
+                <a href="screens/07-new-request.html" class="quick-btn">➕ New Request</a>
+                <a href="screens/08-requests.html" class="quick-btn">📋 My Requests</a>
+            </div>
+        </div>
+
+        <!-- Screens Grid -->
+        <div class="screens-grid">
+            <!-- Authentication & Onboarding -->
+            <div class="screen-category">
+                <h2 class="category-title">
+                    <div class="category-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                        </svg>
+                    </div>
+                    Authentication & Onboarding
+                </h2>
+                <div class="screen-list">
+                    <a href="screens/01-splash.html" class="screen-link">
+                        <div class="screen-info">
+                            <div class="screen-name">Splash Screen</div>
+                            <div class="screen-description">App loading with animated logo</div>
+                        </div>
+                        <svg class="screen-arrow" viewBox="0 0 24 24">
+                            <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                        </svg>
+                    </a>
+                    <a href="screens/02-onboarding.html" class="screen-link">
+                        <div class="screen-info">
+                            <div class="screen-name">Onboarding</div>
+                            <div class="screen-description">3-step app introduction</div>
+                        </div>
+                        <svg class="screen-arrow" viewBox="0 0 24 24">
+                            <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                        </svg>
+                    </a>
+                    <a href="screens/03-login.html" class="screen-link">
+                        <div class="screen-info">
+                            <div class="screen-name">Login</div>
+                            <div class="screen-description">Sign in with multiple options</div>
+                        </div>
+                        <svg class="screen-arrow" viewBox="0 0 24 24">
+                            <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                        </svg>
+                    </a>
+                    <a href="screens/04-forgot-password.html" class="screen-link">
+                        <div class="screen-info">
+                            <div class="screen-name">Forgot Password</div>
+                            <div class="screen-description">Password reset flow</div>
+                        </div>
+                        <svg class="screen-arrow" viewBox="0 0 24 24">
+                            <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                        </svg>
+                    </a>
+                    <a href="screens/05-signup.html" class="screen-link">
+                        <div class="screen-info">
+                            <div class="screen-name">Sign Up</div>
+                            <div class="screen-description">Account registration</div>
+                        </div>
+                        <svg class="screen-arrow" viewBox="0 0 24 24">
+                            <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Main App Features -->
+            <div class="screen-category">
+                <h2 class="category-title">
+                    <div class="category-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                        </svg>
+                    </div>
+                    Main App Features
+                </h2>
+                <div class="screen-list">
+                    <a href="screens/06-home.html" class="screen-link">
+                        <div class="screen-info">
+                            <div class="screen-name">Home Dashboard</div>
+                            <div class="screen-description">Main dashboard with overview</div>
+                        </div>
+                        <svg class="screen-arrow" viewBox="0 0 24 24">
+                            <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                        </svg>
+                    </a>
+                    <a href="screens/07-new-request.html" class="screen-link">
+                        <div class="screen-info">
+                            <div class="screen-name">New Request</div>
+                            <div class="screen-description">5-step request creation</div>
+                        </div>
+                        <svg class="screen-arrow" viewBox="0 0 24 24">
+                            <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                        </svg>
+                    </a>
+                    <a href="screens/08-requests.html" class="screen-link">
+                        <div class="screen-info">
+                            <div class="screen-name">My Requests</div>
+                            <div class="screen-description">Request history and management</div>
+                        </div>
+                        <svg class="screen-arrow" viewBox="0 0 24 24">
+                            <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                        </svg>
+                    </a>
+                    <a href="screens/09-order-tracking.html" class="screen-link">
+                        <div class="screen-info">
+                            <div class="screen-name">Order Tracking</div>
+                            <div class="screen-description">Real-time service tracking</div>
+                        </div>
+                        <svg class="screen-arrow" viewBox="0 0 24 24">
+                            <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                        </svg>
+                    </a>
+                    <a href="screens/10-cost-approval.html" class="screen-link">
+                        <div class="screen-info">
+                            <div class="screen-name">Cost Approval</div>
+                            <div class="screen-description">Repair cost review and approval</div>
+                        </div>
+                        <svg class="screen-arrow" viewBox="0 0 24 24">
+                            <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Communication & Support -->
+            <div class="screen-category">
+                <h2 class="category-title">
+                    <div class="category-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M20 2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h4v3c0 .6.4 1 1 1 .2 0 .5-.1.7-.3L14.4 18H20c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
+                        </svg>
+                    </div>
+                    Communication & Support
+                </h2>
+                <div class="screen-list">
+                    <a href="screens/11-chat.html" class="screen-link">
+                        <div class="screen-info">
+                            <div class="screen-name">Chat Support</div>
+                            <div class="screen-description">Live chat with technicians</div>
+                        </div>
+                        <svg class="screen-arrow" viewBox="0 0 24 24">
+                            <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                        </svg>
+                    </a>
+                    <a href="screens/13-help-support.html" class="screen-link">
+                        <div class="screen-info">
+                            <div class="screen-name">Help & Support</div>
+                            <div class="screen-description">FAQ and support options</div>
+                        </div>
+                        <svg class="screen-arrow" viewBox="0 0 24 24">
+                            <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                        </svg>
+                    </a>
+                    <a href="screens/14-notifications.html" class="screen-link">
+                        <div class="screen-info">
+                            <div class="screen-name">Notifications</div>
+                            <div class="screen-description">App notifications center</div>
+                        </div>
+                        <svg class="screen-arrow" viewBox="0 0 24 24">
+                            <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- User Management -->
+            <div class="screen-category">
+                <h2 class="category-title">
+                    <div class="category-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                        </svg>
+                    </div>
+                    User Management
+                </h2>
+                <div class="screen-list">
+                    <a href="screens/12-profile.html" class="screen-link">
+                        <div class="screen-info">
+                            <div class="screen-name">Profile & Settings</div>
+                            <div class="screen-description">User profile and app settings</div>
+                        </div>
+                        <svg class="screen-arrow" viewBox="0 0 24 24">
+                            <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                        </svg>
+                    </a>
+                    <a href="screens/11-payment.html" class="screen-link">
+                        <div class="screen-info">
+                            <div class="screen-name">Payment</div>
+                            <div class="screen-description">Secure payment processing</div>
+                        </div>
+                        <svg class="screen-arrow" viewBox="0 0 24 24">
+                            <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Overview -->
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    </svg>
+                </div>
+                <div class="feature-title">Complete UI/UX</div>
+                <div class="feature-description">14 fully designed screens with modern interface and smooth animations</div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/>
+                    </svg>
+                </div>
+                <div class="feature-title">Mobile First</div>
+                <div class="feature-description">Responsive design optimized for mobile devices with touch-friendly interface</div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M9 11H7v6h2v-6zm4 0h-2v6h2v-6zm4 0h-2v6h2v-6zm2.5-9H19V1h-2v1H7V1H5v1H3.5C2.67 2 2 2.67 2 3.5v15C2 19.33 2.67 20 3.5 20h17c.83 0 1.5-.67 1.5-1.5v-15C22 2.67 21.33 2 20.5 2z"/>
+                    </svg>
+                </div>
+                <div class="feature-title">Interactive Prototype</div>
+                <div class="feature-description">Fully functional prototype with working forms, navigation, and animations</div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                </div>
+                <div class="feature-title">Professional Design</div>
+                <div class="feature-description">Clean, modern design following best practices and accessibility guidelines</div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>REFIX Mobile App Prototype v1.0.0</p>
+            <p>Complete café equipment maintenance service application</p>
+        </div>
+    </div>
+</body>
+</html>

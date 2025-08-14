@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REFIX - New Request</title>
+    <link rel="stylesheet" href="../design/style-guide.css">
+    <style>
+        .request-container {
+            background: var(--light-gray);
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+
+        .request-header {
+            background: var(--white);
+            padding: var(--space-6);
+            display: flex;
+            align-items: center;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .back-btn {
+            background: var(--light-gray);
+            border: none;
+            border-radius: var(--radius-full);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin-right: var(--space-4);
+        }
+
+        .back-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--dark-gray);
+        }
+
+        .header-title {
+            font-size: var(--text-xl);
+            font-weight: var(--font-weight-semibold);
+            color: var(--dark-gray);
+        }
+
+        .progress-bar {
+            background: var(--white);
+            padding: var(--space-4) var(--space-6);
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+
+        .progress-step {
+            flex: 1;
+            height: 4px;
+            background: #e9ecef;
+            border-radius: var(--radius-full);
+            transition: all 0.3s ease;
+        }
+
+        .progress-step.active {
+            background: var(--primary-blue);
+        }
+
+        .step-container {
+            padding: var(--space-6);
+            display: none;
+        }
+
+        .step-container.active {
+            display: block;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .step-title {
+            font-size: var(--text-2xl);
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--space-2);
+            color: var(--dark-gray);
+        }
+
+        .step-subtitle {
+            color: var(--medium-gray);
+            margin-bottom: var(--space-8);
+            font-size: var(--text-base);
+        }
+
+        /* Equipment Selection */
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-4);
+            margin-bottom: var(--space-8);
+        }
+
+        .equipment-card {
+            background: var(--white);
+            border: 2px solid #e9ecef;
+            border-radius: var(--radius-xl);
+            padding: var(--space-6);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .equipment-card:hover {
+            border-color: var(--primary-blue);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .equipment-card.selected {
+            border-color: var(--primary-blue);
+            background: rgba(0, 72, 117, 0.05);
+        }
+
+        .equipment-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--light-gray);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--space-4);
+        }
+
+        .equipment-card.selected .equipment-icon {
+            background: var(--gradient-primary);
+        }
+
+        .equipment-icon svg {
+            width: 30px;
+            height: 30px;
+            fill: var(--medium-gray);
+        }
+
+        .equipment-card.selected .equipment-icon svg {
+            fill: var(--white);
+        }
+
+        .equipment-name {
+            font-size: var(--text-base);
+            font-weight: var(--font-weight-medium);
+            color: var(--dark-gray);
+        }
+
+        /* Problem Description */
+        .form-group {
+            margin-bottom: var(--space-6);
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: var(--space-3);
+            font-weight: var(--font-weight-medium);
+            color: var(--dark-gray);
+        }
+
+        .form-textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: var(--space-4);
+            border: 2px solid #e9ecef;
+            border-radius: var(--radius-lg);
+            font-size: var(--text-base);
+            font-family: inherit;
+            resize: vertical;
+            transition: border-color 0.2s ease;
+        }
+
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+
+        .upload-area {
+            border: 2px dashed #e9ecef;
+            border-radius: var(--radius-lg);
+            padding: var(--space-8);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary-blue);
+            background: rgba(0, 72, 117, 0.02);
+        }
+
+        .upload-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--light-gray);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--space-4);
+        }
+
+        .upload-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--medium-gray);
+        }
+
+        .upload-text {
+            font-size: var(--text-base);
+            font-weight: var(--font-weight-medium);
+            color: var(--dark-gray);
+            margin-bottom: var(--space-1);
+        }
+
+        .upload-subtext {
+            font-size: var(--text-sm);
+            color: var(--medium-gray);
+        }
+
+        /* Service Method */
+        .service-options {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-4);
+            margin-bottom: var(--space-8);
+        }
+
+        .service-option {
+            background: var(--white);
+            border: 2px solid #e9ecef;
+            border-radius: var(--radius-lg);
+            padding: var(--space-5);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .service-option:hover {
+            border-color: var(--primary-blue);
+        }
+
+        .service-option.selected {
+            border-color: var(--primary-blue);
+            background: rgba(0, 72, 117, 0.05);
+        }
+
+        .service-option-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            margin-bottom: var(--space-2);
+        }
+
+        .service-radio {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #e9ecef;
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .service-option.selected .service-radio {
+            border-color: var(--primary-blue);
+        }
+
+        .service-radio-dot {
+            width: 10px;
+            height: 10px;
+            background: var(--primary-blue);
+            border-radius: var(--radius-full);
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .service-option.selected .service-radio-dot {
+            opacity: 1;
+        }
+
+        .service-title {
+            font-size: var(--text-base);
+            font-weight: var(--font-weight-medium);
+            color: var(--dark-gray);
+        }
+
+        .service-description {
+            font-size: var(--text-sm);
+            color: var(--medium-gray);
+            line-height: 1.4;
+        }
+
+        /* Date & Time */
+        .datetime-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-4);
+            margin-bottom: var(--space-6);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: var(--space-4);
+            border: 2px solid #e9ecef;
+            border-radius: var(--radius-lg);
+            font-size: var(--text-base);
+            transition: border-color 0.2s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+
+        /* Summary */
+        .summary-card {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: var(--space-6);
+            margin-bottom: var(--space-6);
+            box-shadow: var(--shadow-md);
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-3) 0;
+            border-bottom: 1px solid #f1f3f4;
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+
+        .summary-label {
+            font-size: var(--text-sm);
+            color: var(--medium-gray);
+        }
+
+        .summary-value {
+            font-size: var(--text-base);
+            font-weight: var(--font-weight-medium);
+            color: var(--dark-gray);
+        }
+
+        /* Navigation Buttons */
+        .step-navigation {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 375px;
+            background: var(--white);
+            padding: var(--space-4) var(--space-6);
+            border-top: 1px solid #e9ecef;
+            display: flex;
+            gap: var(--space-4);
+        }
+
+        .btn-secondary {
+            background: var(--light-gray);
+            color: var(--dark-gray);
+            border: none;
+        }
+
+        .btn-secondary:hover {
+            background: #e9ecef;
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-container">
+        <div class="request-container">
+            <!-- Header -->
+            <div class="request-header">
+                <button class="back-btn" onclick="history.back()">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                    </svg>
+                </button>
+                <h1 class="header-title">New Request</h1>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-bar">
+                <div class="progress-step active"></div>
+                <div class="progress-step"></div>
+                <div class="progress-step"></div>
+                <div class="progress-step"></div>
+                <div class="progress-step"></div>
+            </div>
+
+            <!-- Step 1: Equipment Selection -->
+            <div class="step-container active" id="step1">
+                <h2 class="step-title">Select Equipment</h2>
+                <p class="step-subtitle">Choose the equipment that needs maintenance</p>
+
+                <div class="equipment-grid">
+                    <div class="equipment-card" data-equipment="espresso">
+                        <div class="equipment-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M18.5 3H6c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h12.5c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM18 19H6V5h12v14z"/>
+                            </svg>
+                        </div>
+                        <div class="equipment-name">Espresso Machine</div>
+                    </div>
+
+                    <div class="equipment-card" data-equipment="grinder">
+                        <div class="equipment-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M9.5 15.5l1-4L9 10H7l-2 2v3h2.5zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+                            </svg>
+                        </div>
+                        <div class="equipment-name">Coffee Grinder</div>
+                    </div>
+
+                    <div class="equipment-card" data-equipment="refrigerator">
+                        <div class="equipment-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M9 11H7v6h2v-6zm4 0h-2v6h2v-6zm4 0h-2v6h2v-6zm2.5-9H19V1h-2v1H7V1H5v1H3.5C2.67 2 2 2.67 2 3.5v15C2 19.33 2.67 20 3.5 20h17c.83 0 1.5-.67 1.5-1.5v-15C22 2.67 21.33 2 20.5 2z"/>
+                            </svg>
+                        </div>
+                        <div class="equipment-name">Refrigerator</div>
+                    </div>
+
+                    <div class="equipment-card" data-equipment="dishwasher">
+                        <div class="equipment-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M8 17l4-4 4 4-4 4-4-4zm0-10l4-4 4 4-4 4-4-4z"/>
+                            </svg>
+                        </div>
+                        <div class="equipment-name">Dishwasher</div>
+                    </div>
+
+                    <div class="equipment-card" data-equipment="oven">
+                        <div class="equipment-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M8 5h2v3H8zm0 7h2v5H8zm4-7h2v3h-2zm0 7h2v5h-2zM4 22h16c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2z"/>
+                            </svg>
+                        </div>
+                        <div class="equipment-name">Oven</div>
+                    </div>
+
+                    <div class="equipment-card" data-equipment="other">
+                        <div class="equipment-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                            </svg>
+                        </div>
+                        <div class="equipment-name">Other</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Problem Description -->
+            <div class="step-container" id="step2">
+                <h2 class="step-title">Describe the Problem</h2>
+                <p class="step-subtitle">Tell us what's wrong with your equipment</p>
+
+                <div class="form-group">
+                    <label class="form-label">Problem Description</label>
+                    <textarea class="form-textarea" placeholder="Describe the issue you're experiencing..." id="problemDescription"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Add Photos or Videos (Optional)</label>
+                    <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+                        <div class="upload-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                            </svg>
+                        </div>
+                        <div class="upload-text">Upload Media</div>
+                        <div class="upload-subtext">Photos or videos to help us understand the issue</div>
+                    </div>
+                    <input type="file" id="fileInput" multiple accept="image/*,video/*" style="display: none;">
+                </div>
+            </div>
+
+            <!-- Step 3: Service Method -->
+            <div class="step-container" id="step3">
+                <h2 class="step-title">Service Method</h2>
+                <p class="step-subtitle">Choose how you'd like us to handle pickup and delivery</p>
+
+                <div class="service-options">
+                    <div class="service-option" data-method="pickup-return">
+                        <div class="service-option-header">
+                            <div class="service-radio">
+                                <div class="service-radio-dot"></div>
+                            </div>
+                            <div class="service-title">We Pick Up & Return</div>
+                        </div>
+                        <div class="service-description">Our driver will collect your equipment and return it after repair</div>
+                    </div>
+
+                    <div class="service-option" data-method="bring-collect">
+                        <div class="service-option-header">
+                            <div class="service-radio">
+                                <div class="service-radio-dot"></div>
+                            </div>
+                            <div class="service-title">You Bring & Collect</div>
+                        </div>
+                        <div class="service-description">Drop off and pick up the equipment at our service center</div>
+                    </div>
+
+                    <div class="service-option" data-method="bring-return">
+                        <div class="service-option-header">
+                            <div class="service-radio">
+                                <div class="service-radio-dot"></div>
+                            </div>
+                            <div class="service-title">You Bring, We Return</div>
+                        </div>
+                        <div class="service-description">Drop off at our center, we'll deliver after repair</div>
+                    </div>
+
+                    <div class="service-option" data-method="pickup-collect">
+                        <div class="service-option-header">
+                            <div class="service-radio">
+                                <div class="service-radio-dot"></div>
+                            </div>
+                            <div class="service-title">We Pick Up, You Collect</div>
+                        </div>
+                        <div class="service-description">We'll collect the equipment, you pick up after repair</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 4: Date & Time -->
+            <div class="step-container" id="step4">
+                <h2 class="step-title">Schedule Service</h2>
+                <p class="step-subtitle">When would you like us to start the service?</p>
+
+                <div class="form-group">
+                    <label class="form-label">Preferred Date</label>
+                    <div class="datetime-grid">
+                        <input type="date" class="form-input" id="serviceDate">
+                        <input type="time" class="form-input" id="serviceTime">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Additional Notes (Optional)</label>
+                    <textarea class="form-textarea" placeholder="Any special instructions or requirements..." id="additionalNotes"></textarea>
+                </div>
+            </div>
+
+            <!-- Step 5: Summary -->
+            <div class="step-container" id="step5">
+                <h2 class="step-title">Request Summary</h2>
+                <p class="step-subtitle">Review your request details before submitting</p>
+
+                <div class="summary-card">
+                    <div class="summary-item">
+                        <span class="summary-label">Equipment</span>
+                        <span class="summary-value" id="summaryEquipment">-</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Service Method</span>
+                        <span class="summary-value" id="summaryMethod">-</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Scheduled Date</span>
+                        <span class="summary-value" id="summaryDate">-</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Scheduled Time</span>
+                        <span class="summary-value" id="summaryTime">-</span>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="summary-item">
+                        <span class="summary-label">Problem Description</span>
+                    </div>
+                    <div style="padding-top: var(--space-2);">
+                        <span class="summary-value" id="summaryProblem" style="font-size: var(--text-sm); line-height: 1.4;">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="step-navigation">
+                <button class="btn btn-secondary" id="prevBtn" style="display: none;">Previous</button>
+                <button class="btn btn-primary" id="nextBtn" disabled>Next</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        const totalSteps = 5;
+        let formData = {};
+
+        const steps = document.querySelectorAll('.step-container');
+        const progressSteps = document.querySelectorAll('.progress-step');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        // Equipment selection
+        document.querySelectorAll('.equipment-card').forEach(card => {
+            card.addEventListener('click', function() {
+                document.querySelectorAll('.equipment-card').forEach(c => c.classList.remove('selected'));
+                this.classList.add('selected');
+                formData.equipment = this.dataset.equipment;
+                formData.equipmentName = this.querySelector('.equipment-name').textContent;
+                updateNextButton();
+            });
+        });
+
+        // Service method selection
+        document.querySelectorAll('.service-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.service-option').forEach(o => o.classList.remove('selected'));
+                this.classList.add('selected');
+                formData.serviceMethod = this.dataset.method;
+                formData.serviceMethodName = this.querySelector('.service-title').textContent;
+                updateNextButton();
+            });
+        });
+
+        // Form inputs
+        document.getElementById('problemDescription').addEventListener('input', function() {
+            formData.problemDescription = this.value;
+            updateNextButton();
+        });
+
+        document.getElementById('serviceDate').addEventListener('change', function() {
+            formData.serviceDate = this.value;
+            updateNextButton();
+        });
+
+        document.getElementById('serviceTime').addEventListener('change', function() {
+            formData.serviceTime = this.value;
+            updateNextButton();
+        });
+
+        document.getElementById('additionalNotes').addEventListener('input', function() {
+            formData.additionalNotes = this.value;
+        });
+
+        function showStep(n) {
+            steps.forEach(step => step.classList.remove('active'));
+            progressSteps.forEach((step, index) => {
+                step.classList.toggle('active', index < n);
+            });
+
+            steps[n - 1].classList.add('active');
+
+            // Update buttons
+            prevBtn.style.display = n === 1 ? 'none' : 'block';
+            nextBtn.textContent = n === totalSteps ? 'Submit Request' : 'Next';
+
+            // Update summary on last step
+            if (n === totalSteps) {
+                updateSummary();
+            }
+
+            updateNextButton();
+        }
+
+        function updateNextButton() {
+            let canProceed = false;
+
+            switch (currentStep) {
+                case 1:
+                    canProceed = formData.equipment;
+                    break;
+                case 2:
+                    canProceed = formData.problemDescription && formData.problemDescription.trim().length > 0;
+                    break;
+                case 3:
+                    canProceed = formData.serviceMethod;
+                    break;
+                case 4:
+                    canProceed = formData.serviceDate && formData.serviceTime;
+                    break;
+                case 5:
+                    canProceed = true;
+                    break;
+            }
+
+            nextBtn.disabled = !canProceed;
+        }
+
+        function updateSummary() {
+            document.getElementById('summaryEquipment').textContent = formData.equipmentName || '-';
+            document.getElementById('summaryMethod').textContent = formData.serviceMethodName || '-';
+            document.getElementById('summaryDate').textContent = formData.serviceDate || '-';
+            document.getElementById('summaryTime').textContent = formData.serviceTime || '-';
+            document.getElementById('summaryProblem').textContent = formData.problemDescription || '-';
+        }
+
+        nextBtn.addEventListener('click', () => {
+            if (currentStep < totalSteps) {
+                currentStep++;
+                showStep(currentStep);
+            } else {
+                // Submit request
+                alert('Request submitted successfully!');
+                window.location.href = '08-requests.html';
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentStep > 1) {
+                currentStep--;
+                showStep(currentStep);
+            }
+        });
+
+        // Initialize
+        showStep(currentStep);
+    </script>
+</body>
+</html>
